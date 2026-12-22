@@ -46,12 +46,15 @@ PROFILES = {language: char_trigrams(text) for language, text in SAMPLES.items()}
 #         same way? 1.0 = identical mix of chunks, 0.0 = nothing shared
 # ---------------------------------------------------------------
 def cosine(p, q):
-    dot=sum(p[gram]*q[gram] for gram in p if gram in q)
-    size_p=math.sqrt(sum(count*count for count in p.values()))
-    size_q=math.sqrt(sum(count*count for count in q.values()))
-    if size_p==0 or size_q==0:
+    dot = sum(p[gram] * q[gram] for gram in p if gram in q)
+
+    size_p = math.sqrt(sum(count * count for count in p.values()))
+    size_q = math.sqrt(sum(count * count for count in q.values()))
+
+    if size_p == 0 or size_q == 0:
         return 0.0
-    return dot /(size_p)*(size_q)
+
+    return dot / (size_p * size_q)
 
 
 # ---------------------------------------------------------------
